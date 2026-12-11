@@ -27,9 +27,16 @@ def output_path() -> Path:
     return local_dir / "entry.txt"
 
 
+def validate(line: str) -> None:
+    """Gate checks, mirrored locally so a bad edit fails before submit."""
+    assert 1 <= len(line) <= 200, f"entry line is {len(line)} characters"
+    assert "\n" not in line, "entry must be one line"
+    assert line.strip() == line, "entry must not pad with whitespace"
+    assert line.endswith("60% confident."), "confidence must stay plain"
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, f"entry line is {len(LINE)} characters"
-    assert "\n" not in LINE, "entry must be one line"
+    validate(LINE)
     path = output_path()
     path.write_text(LINE + "\n", encoding="utf-8")
     print(LINE)
